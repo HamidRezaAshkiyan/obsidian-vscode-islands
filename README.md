@@ -45,3 +45,18 @@ You can preview `theme.css` layered over Obsidian's default Light & Dark variabl
 python3 -m http.server 8765
 # Open http://localhost:8765/preview/
 ```
+
+## Releases
+
+Stable versions are available under [GitHub Releases](https://github.com/HamidRezaAshkiyan/obsidian-vscode-islands/releases). Download the two individual assets, `manifest.json` and `theme.css`, for manual installation.
+
+### Publishing a new version
+
+1. Update `version` in `manifest.json` and the version in the `theme.css` header to the same new `x.y.z` version.
+2. Run `bash scripts/check-release.sh` to validate the metadata and both installer modes.
+3. Commit and merge the version changes into `main`.
+4. Create and push a tag matching that exact version, without a `v` prefix (for example, `1.0.1`).
+
+GitHub Actions will validate the tag, attest the two theme files, and publish them as individual release assets. No dependency installation or build step is needed. If publishing fails before the release exists, rerun the workflow for the same tag. Do not overwrite or reuse an already published version.
+
+This follows the [Obsidian theme release guide](https://docs.obsidian.md/themes/github-actions).
