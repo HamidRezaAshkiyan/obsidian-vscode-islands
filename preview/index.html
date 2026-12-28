@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VS Code Modern Islands — Obsidian Default Theme Preview</title>
+  <title>VS Code Modern Islands — Desktop preview</title>
   <style>
     /* Simulated Obsidian Default Theme core tokens (provided by Obsidian app.css in real app) */
     .theme-dark {
@@ -97,7 +97,12 @@
       user-select: none;
     }
 
+    .titlebar { background: var(--titlebar-background, var(--background-secondary)); }
     .titlebar-inner {
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      height: var(--header-height);
       width: 100%;
       justify-content: space-between;
     }
@@ -116,7 +121,7 @@
     }
 
     .titlebar-button {
-      width: 28px;
+      border: 0; background: transparent; height: 28px; width: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -145,22 +150,52 @@
       font-family: inherit;
     }
     .preview-controls button:hover { background: var(--interactive-hover); }
-    .preview-controls button.active {
-      background: var(--interactive-accent);
-      color: #fff;
-      border-color: transparent;
-    }
 
-    .slider-group { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); }
-    .slider-group input[type="range"] { width: 64px; accent-color: var(--interactive-accent); cursor: pointer; }
+    .preview-controls details { position: relative; }
+    .preview-controls summary { cursor: pointer; padding: 6px; }
+    .preview-controls .options {
+      position: absolute; z-index: 40; right: 0; top: 100%; width: min(295px, 94vw);
+      max-height: 80vh; overflow: auto; padding: 14px; background: var(--background-primary);
+      display: grid; gap: 12px; color: var(--text-normal);
+    }
+    .options label { display: flex; align-items: center; gap: 6px; }
+    .options input { accent-color: var(--interactive-accent); cursor: pointer; }
+    .options input[type="range"] { margin-left: auto; width: 110px; }
+    .options input[type="color"] { margin-left: auto; width: 52px; height: 26px; }
+    .options output { width: 30px; text-align: right; }
+    .options h3 { margin: 0; font-size: 13px; }
+    .titlebar-button-container { display: flex; }
+    .workspace-split.is-sidedock-collapsed { display: none; }
+    .workspace-tab-container, .workspace-leaf, .workspace-leaf-content { min-width: 0; }
+    .workspace-tab-header-container-inner, .workspace-tab-header-inner, .view-header { overflow: hidden; white-space: nowrap; }
+    .workspace-tab-header-inner { padding: 5px 10px; }
+    .workspace-tab-header { flex-shrink: 0; }
+    .workspace-tabs:not(.mod-stacked) .stack-preview { display: none; }
+    .workspace-tabs.mod-stacked .workspace-tab-container { overflow-x: auto; }
+    .workspace-tabs.mod-stacked .workspace-leaf { min-width: 85%; border-right: 1px solid var(--background-modifier-border); }
+    .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header { writing-mode: vertical-rl; padding: 12px 8px; }
+    .mod-root .workspace-leaf { background: var(--background-primary); }
+    @media (max-width: 1080px) {
+      .mod-root .workspace-tabs + .workspace-tabs, .titlebar-center { display: none; }
+    }
+    @media (max-width: 860px) {
+      .workspace-split.mod-right-split, .titlebar-button-container { display: none; }
+    }
+    @media (max-width: 630px) {
+      .workspace-split.mod-left-split, .titlebar-left { display: none; }
+      .titlebar-inner { justify-content: center; }
+      .preview-controls .options { position: fixed; top: var(--header-height); right: 3vw; }
+      .markdown-rendered.markdown-preview-view { padding: 16px; }
+    }
 
     .horizontal-main-container { flex: 1; display: flex; min-height: 0; }
     .workspace { flex: 1; display: flex; flex-direction: row; min-height: 0; min-width: 0; }
 
-    .workspace-ribbon.mod-left,
-    .workspace-ribbon.mod-right {
+    .workspace-ribbon.mod-left {
+      flex: 0 0 var(--ribbon-width);
+      overflow: hidden;
+      background: var(--ribbon-background);
       width: var(--ribbon-width);
-      min-width: var(--ribbon-width);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -169,12 +204,12 @@
     }
     .ribbon-group { display: flex; flex-direction: column; gap: 4px; align-items: center; }
     .side-dock-ribbon-action {
-      width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+      border: 0; background: transparent; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
       color: var(--icon-color); cursor: pointer;
     }
     .side-dock-ribbon-action:hover { background: var(--background-modifier-hover); color: var(--icon-color-hover); }
 
-    .workspace-split { display: flex; min-width: 0; min-height: 0; }
+    .workspace-split { display: flex; min-width: 0; min-height: 0; background: var(--background-secondary); }
     .workspace-split.mod-left-split { width: 245px; min-width: 200px; flex-direction: column; }
     .workspace-split.mod-right-split { width: 240px; min-width: 190px; flex-direction: column; }
     .workspace-split.mod-root { flex: 1; flex-direction: row; }
@@ -191,7 +226,7 @@
     .workspace-tab-header-container-inner { display: flex; flex-direction: row; gap: 4px; align-items: center; }
     .workspace-tab-header {
       display: flex; align-items: center; cursor: pointer; color: var(--tab-text-color);
-      font-size: 12.5px; padding: 5px 10px;
+      font-size: 12.5px;
     }
     .workspace-tab-header:hover { background: var(--background-modifier-hover); }
     .workspace-tab-header.is-active {
@@ -265,7 +300,7 @@
       padding: 8px 14px; margin: 14px 0; color: var(--text-muted);
     }
 
-    .status-bar { display: flex; align-items: center; gap: 8px; background: var(--background-secondary); font-size: 11.5px; color: var(--text-muted); }
+    .status-bar { position: fixed; bottom: 0; right: 0; display: flex; align-items: center; gap: 8px; background: var(--background-secondary); font-size: 11.5px; color: var(--text-muted); }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: var(--background-modifier-cover);
@@ -277,7 +312,7 @@
     .suggestion-item { padding: 6px 10px; margin-top: 4px; font-size: 13px; cursor: pointer; }
     .suggestion-item.is-selected { background: var(--background-modifier-hover); }
 
-    .menu-preview { position: fixed; top: 130px; left: 290px; width: 200px; background: var(--background-primary); padding: 4px; z-index: 55; display: none; }
+    .menu-preview { position: fixed; top: 130px; left: min(290px, 15vw); width: 200px; background: var(--background-primary); padding: 4px; z-index: 55; display: none; }
     .menu-preview.open { display: block; }
     .menu-item { padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
     .menu-item:hover, .menu-item.selected { background: var(--background-modifier-hover); }
@@ -285,17 +320,16 @@
     .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); padding: 8px 8px 4px 8px; font-weight: 600; }
     svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   </style>
-  <!-- Load theme.css AFTER Obsidian's default variables so it layers ONLY islands & rounded corners -->
   <link rel="stylesheet" href="../theme.css" />
 </head>
-<body class="theme-dark">
+<body class="theme-dark show-ribbon">
   <div class="app-container">
     <div class="titlebar">
       <div class="titlebar-inner">
         <div class="titlebar-left">
-          <div class="titlebar-button" title="Toggle Left Sidebar">
+          <button class="titlebar-button" id="toggleLeftBtn" title="Toggle left sidebar">
             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
-          </div>
+          </button>
           <div class="titlebar-button" title="Navigate Back">
             <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
           </div>
@@ -308,23 +342,39 @@
 
         <div class="titlebar-right">
           <div class="preview-controls">
-            <div class="slider-group">
-              <label for="radiusRange">Radius <span id="radiusVal">8px</span></label>
-              <input id="radiusRange" type="range" min="4" max="16" value="8" />
-            </div>
-            <div class="slider-group">
-              <label for="gapRange">Gap <span id="gapVal">6px</span></label>
-              <input id="gapRange" type="range" min="2" max="14" value="6" />
-            </div>
             <button id="toggleThemeBtn">Switch to Light</button>
-            <button id="togglePaletteBtn">Command Palette</button>
-            <button id="toggleMenuBtn">Context Menu</button>
-            <button id="toggleRightBtn">Toggle Right Island</button>
+            <details>
+              <summary>Customize</summary>
+              <div class="options popover">
+                <h3>Desktop auto-hide</h3>
+                <label><input type="checkbox" data-off="islands-status-visible" checked /> Bottom status bar</label>
+                <label><input type="checkbox" data-off="islands-ribbon-visible" checked /> Left ribbon menu</label>
+                <label><input type="checkbox" data-on="island-auto-tabs" /> Tab labels</label>
+                <label><input type="checkbox" data-on="island-reduce-motion" /> Reduce motion</label>
+                <h3>Island geometry</h3>
+                <label>Radius <input type="range" name="island-radius" min="4" max="16" value="8" /><output>8px</output></label>
+                <label>Gap <input type="range" name="island-gap" min="2" max="24" value="16" /><output>16px</output></label>
+                <label>Border <input type="range" name="island-border-width" min="0" max="2" value="1" /><output>1px</output></label>
+                <label>Editor inset <input type="range" name="island-editor-padding" min="0" max="24" value="0" /><output>0px</output></label>
+                <label>Tab underline <input type="range" name="island-tab-indicator" min="0" max="5" value="0" /><output>0px</output></label>
+                <label><input type="checkbox" data-on="island-focus-ring" /> Outline active editor</label>
+                <h3 id="paletteTitle">Dark colors</h3>
+                <label>Workspace <input type="color" name="island-workspace" data-dark="#2b2833" data-light="#f6f5fe" /></label>
+                <label>Editor <input type="color" name="island-editor-fill" data-dark="#1e1e1e" data-light="#ffffff" /></label>
+                <label>Left sidebar <input type="color" name="island-left-fill" data-dark="#1e1e1e" data-light="#ffffff" /></label>
+                <label>Right sidebar <input type="color" name="island-right-fill" data-dark="#1e1e1e" data-light="#ffffff" /></label>
+                <button id="resetStyles">Reset both palettes and styles</button>
+                <h3>Preview tools</h3>
+                <label><input type="checkbox" id="stackTabs" /> Stack editor tabs</label>
+                <button id="togglePaletteBtn">Command palette</button>
+                <button id="toggleMenuBtn">Context menu</button>
+              </div>
+            </details>
           </div>
           <div class="titlebar-button-container">
-            <div class="titlebar-button" title="Toggle Right Sidebar">
+            <button class="titlebar-button" id="toggleRightBtn" title="Toggle right sidebar">
               <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
-            </div>
+            </button>
             <div class="titlebar-button mod-minimize" title="Minimize">
               <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
             </div>
@@ -340,19 +390,19 @@
     </div>
 
     <div class="horizontal-main-container">
-      <div class="workspace">
-        <div class="workspace-ribbon mod-left">
+      <div class="workspace is-left-sidedock-open is-right-sidedock-open">
+        <div class="workspace-ribbon side-dock-ribbon mod-left mod-primary">
           <div class="ribbon-group">
-            <div class="side-dock-ribbon-action"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <div class="side-dock-ribbon-action"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="16" r="2.5"/><circle cx="11" cy="6" r="2.5"/><path d="M8 16.5 10 8.2M12.7 8l4 6.2M8.4 17.6l7.2-1.2"/></svg></div>
-            <div class="side-dock-ribbon-action"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></div>
+            <button class="side-dock-ribbon-action" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button class="side-dock-ribbon-action" title="Graph view"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="16" r="2.5"/><circle cx="11" cy="6" r="2.5"/><path d="M8 16.5 10 8.2M12.7 8l4 6.2M8.4 17.6l7.2-1.2"/></svg></button>
+            <button class="side-dock-ribbon-action" title="Canvas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></button>
           </div>
           <div class="ribbon-group">
-            <div class="side-dock-ribbon-action"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></div>
+            <button class="side-dock-ribbon-action" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
           </div>
         </div>
 
-        <div class="workspace-split mod-left-split">
+        <div class="workspace-split mod-left-split mod-horizontal">
           <div class="workspace-tabs">
             <div class="workspace-tab-header-container">
               <div class="workspace-tab-header-container-inner">
@@ -369,7 +419,7 @@
                   <div class="sidebar-body">
                     <div class="nav-folder-title">▾ 01 Notes</div>
                     <div class="nav-folder-children">
-                      <div class="nav-file-title is-active">Default Theme + Islands</div>
+                      <div class="nav-file-title is-active">Workspace guide</div>
                       <div class="nav-file-title">Project Ideas</div>
                       <div class="nav-file-title">Daily Log</div>
                     </div>
@@ -384,11 +434,11 @@
           </div>
         </div>
 
-        <div class="workspace-split mod-root">
+        <div class="workspace-split mod-root mod-vertical">
           <div class="workspace-tabs mod-active">
             <div class="workspace-tab-header-container">
               <div class="workspace-tab-header-container-inner">
-                <div class="workspace-tab-header is-active"><div class="workspace-tab-header-inner">Default Theme + Islands.md</div></div>
+                <div class="workspace-tab-header is-active"><div class="workspace-tab-header-inner">Workspace guide.md</div></div>
                 <div class="workspace-tab-header"><div class="workspace-tab-header-inner">Project Ideas.md</div></div>
               </div>
             </div>
@@ -399,29 +449,33 @@
                     <div class="view-header-title-container">
                       <span class="view-header-breadcrumb">01 Notes</span>
                       <span>/</span>
-                      <span class="view-header-breadcrumb">Default Theme + Islands</span>
+                      <span class="view-header-breadcrumb">Workspace guide</span>
                     </div>
                   </div>
                   <div class="markdown-preview-view markdown-rendered">
-                    <h1>Default Obsidian + Rounded Islands</h1>
+                    <h1>VS Code Modern Islands</h1>
                     <div class="tag-row">
-                      <a class="tag" href="#">#obsidian-default</a>
-                      <a class="tag" href="#">#rounded-islands</a>
+                      <a class="tag" href="#">#obsidian</a>
+                      <a class="tag" href="#">#themes</a>
                     </div>
                     <p>
-                      Everything—colors, accent color, fonts, and Markdown styles—comes straight from
-                      <strong>Obsidian's default theme</strong>. Only the subtle <code>8px</code> rounded
-                      corners and <code>6px</code> floating island layout are added.
+                      Each group of tabs sits above a separate card. Switch between Light and Dark
+                      mode to see how the workspace picks up your accent color.
                     </p>
                     <div class="callout">
-                      <div class="callout-title">Pure Layout &amp; Radius Layer</div>
-                      <div>Switch Obsidian between Dark and Light mode or pick any custom accent color—every island automatically adapts.</div>
+                      <div class="callout-title">Find your tools</div>
+                      <div>Move the pointer to the left edge for the ribbon or to the bottom edge for the status bar. Both stay open while you use them.</div>
                     </div>
-                    <pre><code>/* Only geometry &amp; island separation are applied */
---island-radius: 8px;
---island-gap: 6px;
---island-border-width: 1px;</code></pre>
+                    <h2>Make it yours</h2>
+                    <p>Cards stay in place in both modes. Use <strong>Style Settings</strong> to give each sidebar its own color, outline the active pane or adjust the space between notes.</p>
                   </div>
+                </div>
+              </div>
+              <div class="workspace-tab-header stack-preview">Project Ideas</div>
+              <div class="workspace-leaf stack-preview">
+                <div class="markdown-preview-view markdown-rendered">
+                  <h2>Project Ideas</h2>
+                  <p>Try a weekly review note.</p>
                 </div>
               </div>
             </div>
@@ -430,24 +484,24 @@
           <div class="workspace-tabs" style="flex: 0.72;">
             <div class="workspace-tab-header-container">
               <div class="workspace-tab-header-container-inner">
-                <div class="workspace-tab-header is-active"><div class="workspace-tab-header-inner">Split Pane.md</div></div>
+                <div class="workspace-tab-header is-active"><div class="workspace-tab-header-inner">Island geometry.md</div></div>
               </div>
             </div>
             <div class="workspace-tab-container">
               <div class="workspace-leaf">
                 <div class="workspace-leaf-content">
-                  <div class="view-header"><div class="view-header-title-container"><span class="view-header-breadcrumb">Split Pane</span></div></div>
+                  <div class="view-header"><div class="view-header-title-container"><span class="view-header-breadcrumb">Island geometry</span></div></div>
                   <div class="markdown-preview-view markdown-rendered">
-                    <h2 style="margin-top: 0;">Independent Islands</h2>
+                    <h2 style="margin-top: 0;">Island geometry</h2>
                     <table>
-                      <thead><tr><th>Element</th><th>Radius</th></tr></thead>
+                      <thead><tr><th>Setting</th><th>Default</th></tr></thead>
                       <tbody>
-                        <tr><td>Workspace Islands</td><td><code>8px</code></td></tr>
-                        <tr><td>Cards, Inputs &amp; Code</td><td><code>6px</code></td></tr>
-                        <tr><td>Tabs, Tags &amp; Items</td><td><code>4px</code></td></tr>
+                        <tr><td>Corner radius</td><td><code>8px</code></td></tr>
+                        <tr><td>Column gap</td><td><code>16px</code></td></tr>
+                        <tr><td>Border width</td><td><code>1px</code></td></tr>
                       </tbody>
                     </table>
-                    <blockquote>Each split pane becomes its own self-contained rounded island.</blockquote>
+                    <blockquote>Set the border width to zero for a softer edge.</blockquote>
                   </div>
                 </div>
               </div>
@@ -455,7 +509,7 @@
           </div>
         </div>
 
-        <div class="workspace-split mod-right-split" id="rightSidebar">
+        <div class="workspace-split mod-right-split mod-horizontal" id="rightSidebar">
           <div class="workspace-tabs">
             <div class="workspace-tab-header-container">
               <div class="workspace-tab-header-container-inner">
@@ -468,8 +522,8 @@
                 <div class="workspace-leaf-content">
                   <div class="sidebar-body">
                     <div class="section-label">Outline</div>
-                    <div class="tree-item-self is-active">Default Obsidian + Rounded Islands</div>
-                    <div class="tree-item-self" style="padding-left: 18px;">Independent Islands</div>
+                    <div class="tree-item-self is-active">VS Code Modern Islands</div>
+                    <div class="tree-item-self" style="padding-left: 18px;">Make it yours</div>
                   </div>
                 </div>
               </div>
@@ -477,21 +531,11 @@
           </div>
         </div>
 
-        <!-- Right Ribbon Island -->
-        <div class="workspace-ribbon mod-right">
-          <div class="ribbon-group">
-            <div class="side-dock-ribbon-action" title="Outline"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
-            <div class="side-dock-ribbon-action" title="Backlinks"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5 0l2.5-2.5a5 5 0 0 0-7.1-7.1L11.5 4.8"/><path d="M14 11a5 5 0 0 0-7.5 0L4 13.5a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg></div>
-          </div>
-          <div class="ribbon-group">
-            <div class="side-dock-ribbon-action" title="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="status-bar">
-      <span class="status-bar-item">2 backlinks</span>
+      <span class="status-bar-item" tabindex="0">2 backlinks</span>
       <span class="status-bar-item">96 words</span>
     </div>
 
@@ -512,59 +556,101 @@
 
   <script>
     const body = document.body;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("theme") === "light") {
-      body.classList.remove("theme-dark");
-      body.classList.add("theme-light");
-    }
-    if (params.get("clean") === "1") {
-      const controls = document.querySelector(".preview-controls");
-      if (controls) controls.style.display = "none";
-    }
-    const toggleThemeBtn = document.getElementById("toggleThemeBtn");
-    const togglePaletteBtn = document.getElementById("togglePaletteBtn");
-    const toggleMenuBtn = document.getElementById("toggleMenuBtn");
-    const toggleRightBtn = document.getElementById("toggleRightBtn");
-    const paletteModal = document.getElementById("paletteModal");
-    const contextMenu = document.getElementById("contextMenu");
-    const rightSidebar = document.getElementById("rightSidebar");
-    const radiusRange = document.getElementById("radiusRange");
-    const gapRange = document.getElementById("gapRange");
-    const radiusVal = document.getElementById("radiusVal");
-    const gapVal = document.getElementById("gapVal");
+    const params = new URLSearchParams(location.search);
+    const workspace = document.querySelector(".workspace");
+    const themeButton = document.querySelector("#toggleThemeBtn");
+    const customize = document.querySelector("details");
+    const palette = document.querySelector("#paletteModal");
+    const menu = document.querySelector("#contextMenu");
 
-    toggleThemeBtn.addEventListener("click", () => {
-      const isDark = body.classList.contains("theme-dark");
-      body.classList.toggle("theme-dark", !isDark);
-      body.classList.toggle("theme-light", isDark);
-      toggleThemeBtn.textContent = isDark ? "Switch to Dark" : "Switch to Light";
-    });
-    togglePaletteBtn.addEventListener("click", () => {
-      paletteModal.classList.toggle("open");
-      togglePaletteBtn.classList.toggle("active", paletteModal.classList.contains("open"));
-    });
-    paletteModal.addEventListener("click", (e) => {
-      if (e.target === paletteModal) {
-        paletteModal.classList.remove("open");
-        togglePaletteBtn.classList.remove("active");
+    const swatches = customize.querySelectorAll("input[type=color]");
+    const palettes = { light: {}, dark: {} };
+    let mode;
+    function setTheme(light) {
+      mode = light ? "light" : "dark";
+      body.classList.toggle("theme-dark", !light);
+      body.classList.toggle("theme-light", light);
+      themeButton.textContent = light ? "Switch to Dark" : "Switch to Light";
+      customize.querySelector("#paletteTitle").textContent = light ? "Light colors" : "Dark colors";
+      for (const input of swatches) {
+        const value = palettes[mode][input.name];
+        input.value = value || input.dataset[mode];
+        body.style.setProperty("--" + input.name, value || "");
       }
+    }
+    for (const input of swatches) {
+      input.oninput = () => {
+        palettes[mode][input.name] = input.value;
+        body.style.setProperty("--" + input.name, input.value);
+      };
+    }
+
+    setTheme(params.get("theme") === "light");
+    themeButton.onclick = () => setTheme(body.classList.contains("theme-dark"));
+    if (params.get("clean") === "1") document.querySelector(".preview-controls").remove();
+
+    // Start with no settings classes, just like a fresh vault.
+    for (const input of customize.querySelectorAll("[data-off]")) {
+      input.onchange = () => body.classList.toggle(input.dataset.off, !input.checked);
+    }
+    for (const input of customize.querySelectorAll("[data-on]")) {
+      input.onchange = () => body.classList.toggle(input.dataset.on, input.checked);
+    }
+    for (const input of customize.querySelectorAll("[type=range]")) {
+      input.oninput = () => {
+        body.style.setProperty("--" + input.name, input.value + "px");
+        input.nextElementSibling.value = input.value + "px";
+      };
+    }
+
+    customize.querySelector("#resetStyles").onclick = () => {
+      for (const input of customize.querySelectorAll("[data-on], [data-off]")) {
+        input.checked = input.defaultChecked;
+        input.onchange();
+      }
+      for (const input of customize.querySelectorAll("[type=range]")) {
+        input.value = input.defaultValue;
+        input.nextElementSibling.value = input.value + "px";
+        body.style.removeProperty("--" + input.name);
+      }
+      palettes.light = {};
+      palettes.dark = {};
+      setTheme(mode === "light");
+    };
+
+    for (const side of ["Left", "Right"]) {
+      const name = side.toLowerCase();
+      const split = workspace.querySelector(".mod-" + name + "-split");
+      document.querySelector("#toggle" + side + "Btn").onclick = () => {
+        const collapsed = split.classList.toggle("is-sidedock-collapsed");
+        workspace.classList.toggle("is-" + name + "-sidedock-open", !collapsed);
+      };
+    }
+
+    const tabs = workspace.querySelector(".mod-root .workspace-tabs");
+    customize.querySelector("#stackTabs").onchange = event => {
+      tabs.classList.toggle("mod-stacked", event.target.checked);
+    };
+
+    for (const [id, overlay] of [["#togglePaletteBtn", palette], ["#toggleMenuBtn", menu]]) {
+      customize.querySelector(id).onclick = () => {
+        customize.open = false;
+        overlay.classList.add("open");
+      };
+    }
+    document.addEventListener("click", event => {
+      if (!customize.contains(event.target)) {
+        customize.open = false;
+        menu.classList.remove("open");
+      }
+      if (event.target === palette) palette.classList.remove("open");
     });
-    toggleMenuBtn.addEventListener("click", () => {
-      contextMenu.classList.toggle("open");
-      toggleMenuBtn.classList.toggle("active", contextMenu.classList.contains("open"));
-    });
-    toggleRightBtn.addEventListener("click", () => {
-      rightSidebar.classList.toggle("is-sidedock-collapsed");
-    });
-    radiusRange.addEventListener("input", (e) => {
-      const val = e.target.value + "px";
-      document.documentElement.style.setProperty("--island-radius", val);
-      radiusVal.textContent = val;
-    });
-    gapRange.addEventListener("input", (e) => {
-      const val = e.target.value + "px";
-      document.documentElement.style.setProperty("--island-gap", val);
-      gapVal.textContent = val;
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        customize.open = false;
+        palette.classList.remove("open");
+        menu.classList.remove("open");
+      }
     });
   </script>
 </body>

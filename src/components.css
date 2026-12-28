@@ -1,0 +1,167 @@
+/* Windows custom frames. Keep Obsidian's button elements, event targets
+   and drag regions. Only the integrated tab row needs a taller control box. */
+body.mod-windows.is-frameless {
+  &.is-hidden-frameless:not(.starter, .is-popout-modal, .in-progress)
+    .titlebar:not(:has(+ .modal)) .titlebar-button-container.mod-right {
+    height: min(44px, calc(var(--header-height) + var(--island-header-gap, 4px)));
+    background-color: transparent;
+
+    & > .titlebar-button:is(.mod-minimize, .mod-maximize, .mod-restore, .mod-close) {
+      width: 44px;
+      padding: 0;
+    }
+  }
+
+  /* Keep the native 48px target when resizing a separate frame's icon. */
+  &:not(.is-hidden-frameless) .titlebar-button-container.mod-right > .titlebar-button {
+    padding-inline: calc((48px - var(--island-caption-size, 16px)) / 2);
+  }
+  & .titlebar-button-container.mod-right > .titlebar-button:where(.mod-minimize, .mod-maximize, .mod-restore, .mod-close) {
+    justify-content: center;
+    border-radius: var(--island-caption-radius, 0px);
+    color: var(--island-caption-color, hsl(var(--accent-h) calc(var(--accent-s) * 0.4) clamp(50%, var(--accent-l), 66%)));
+
+    & > svg {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: var(--island-caption-size, 16px);
+      height: var(--island-caption-size, 16px);
+      pointer-events: none;
+      background-color: currentColor;
+      mask: var(--island-caption-icon) center / contain no-repeat;
+    }
+
+    &.mod-minimize {
+      --island-caption-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8H12.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    }
+
+    &.mod-maximize {
+      --island-caption-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='4' y='4' width='8' height='8' rx='2' fill='none' stroke='black' stroke-width='1.5'/></svg>");
+    }
+
+    &.mod-close {
+      --island-caption-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 4.5l7 7m0-7-7 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    }
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--island-caption-hover, var(--background-modifier-hover));
+      color: var(--island-caption-hover-color, var(--island-caption-color, hsl(var(--accent-h) calc(var(--accent-s) * 0.4) clamp(50%, var(--accent-l), 66%))));
+    }
+
+    &.mod-close:is(:hover, :focus-visible) {
+      background-color: var(--island-close-hover, var(--background-modifier-error));
+      color: var(--island-close-color, var(--text-on-accent));
+    }
+  }
+
+  &.is-maximized .titlebar-button-container.mod-right > .mod-maximize,
+  & .titlebar-button-container.mod-right > .mod-restore {
+    --island-caption-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'><rect x='3' y='6' width='7' height='7' rx='2'/><path d='M6 6V5Q6 3 8 3H11Q13 3 13 5V8Q13 10 11 10H10'/></svg>");
+  }
+}
+
+.workspace-tab-header-inner-close-button,
+.workspace-tab-header-new-tab .clickable-icon,
+.workspace-tab-header-tab-list .clickable-icon,
+.view-header-breadcrumb,
+.view-action,
+:where(body:not(.mod-windows), .titlebar-button-container.mod-left) .titlebar-button,
+.status-bar-item,
+.workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+.workspace-sidedock-vault-profile .clickable-icon {
+  border-radius: var(--radius-s);
+}
+
+.workspace-ribbon .side-dock-ribbon-action {
+  border-radius: var(--radius-m);
+}
+
+/* Overlays, settings, controls and content */
+.modal,
+.prompt,
+.menu,
+.popover,
+.suggestion-container,
+.notice,
+.graph-controls {
+  border-radius: var(--island-radius);
+  border: var(--island-overlay-width, var(--island-border-width)) solid var(--island-overlay-edge, var(--island-border));
+  box-shadow: var(--island-overlay-shadow, var(--island-shadow-elevated));
+}
+
+/* Settings modal with inset sidebar & content islands */
+body:not(.is-mobile) .modal.mod-settings {
+  overflow: hidden;
+  padding: var(--island-settings-padding, var(--island-gap));
+  background-color: var(--island-canvas);
+  gap: var(--island-settings-gap, var(--island-gap));
+}
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-header {
+  border: var(--island-border-width) solid var(--island-settings-border-color, var(--island-border));
+  border-radius: var(--island-settings-sidebar-radius, var(--island-radius));
+}
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-content-container {
+  border: var(--island-border-width) solid var(--island-settings-border-color, var(--island-border));
+  border-radius: var(--island-settings-content-radius, var(--island-radius));
+}
+
+/* Interactive items, lists & form controls */
+.nav-file-title, .nav-folder-title, .tree-item-self {
+  border-radius: var(--island-tree-radius, var(--radius-s));
+}
+
+.vertical-tab-nav-item,
+.suggestion-item,
+.menu-item,
+.nav-action-button {
+  border-radius: var(--radius-s);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+  /* Metadata rows reset --input-radius locally. Keep the shared field shape. */
+  border-radius: var(--island-input-radius, var(--radius-m));
+}
+select.dropdown {
+  border-radius: var(--island-dropdown-radius, var(--radius-m));
+}
+button {
+  border-radius: var(--button-radius);
+}
+.clickable-icon {
+  border-radius: var(--radius-m);
+}
+
+input[type="checkbox"],
+.task-list-item-checkbox {
+  border-radius: var(--checkbox-radius);
+}
+
+/* Subtle rounded corners on content blocks */
+.markdown-rendered pre { border-radius: var(--code-radius, var(--radius-m)); }
+.callout { border-radius: var(--callout-radius); }
+.markdown-embed { border-radius: var(--island-embed-radius, var(--radius-m)); }
+.internal-embed img { border-radius: var(--island-image-radius, var(--radius-m)); }
+.canvas-node-container { border-radius: var(--island-node-radius, var(--radius-m)); }
+.markdown-rendered code:not(pre code) { border-radius: var(--code-inline-radius, var(--radius-s)); }
+a.tag { border-radius: var(--tag-radius); }
+
+.markdown-rendered blockquote {
+  border-radius: var(--island-blockquote-radius, 0 var(--radius-s) var(--radius-s) 0);
+}
+
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: var(--island-table-gap, 0);
+  border-radius: var(--island-table-radius, var(--radius-m));
+  overflow: hidden;
+}
