@@ -40,20 +40,22 @@ Install the optional [Style Settings plugin](https://github.com/mgmeyers/obsidia
 | Readable line width | 700px | Enable Obsidian’s **Readable line length** first |
 | Accent by color scheme | Follow Obsidian | Choose separate Light and Dark colors |
 
-A color row has independent Light and Dark swatches. Picker values are starting points. **Reset** clears an override and restores inheritance, including changes you make in Obsidian’s Appearance settings. Geometry and type settings are shared unless the label specifies a mode.
+```bash
+python3 -m http.server 8765
+# Open http://localhost:8765/preview/
+```
 
-### Three ways to start
+## Releases
 
-- **Focus on the active note.** Under **Workspace cards and dividers → Active and inactive editor groups**, enable the outline and set inactive opacity to 85%. Open a split to compare.
-- **Add a backdrop.** Under **Colors and backgrounds → Workspace backdrop**, enter `linear-gradient(135deg, #253449, #352947)` for the dark layer. Lower the dark editor surface opacity under **Workspace cards and dividers → Editor cards** to see it through the card. Only use trusted image URLs. Remote backgrounds cause network requests.
-- **Make notes easier to scan.** Under **Headings → Heading 2**, change the weight or add an underline. The **Typography and reading** section lets you choose different sizes for editing and reading.
+Stable versions are available under [GitHub Releases](https://github.com/HamidRezaAshkiyan/obsidian-vscode-islands/releases). Download the two individual assets, `manifest.json` and `theme.css`, for manual installation.
 
-## Interactive preview
+### Publishing a new version
 
-Open [preview/index.html](preview/index.html) locally, or run `python3 -m http.server 8765` and visit [the preview](http://localhost:8765/preview/). **Customize** demonstrates a subset of controls using the actual stylesheet. Try per-mode surfaces, the active outline, stacked tabs and overlays. Reset clears both palettes. Changes stay in the page.
+1. Update `version` in `manifest.json` and the version in the `theme.css` header to the same new `x.y.z` version.
+2. Run `bash scripts/check-release.sh` to validate the metadata and both installer modes.
+3. Commit and merge the version changes into `main`.
+4. Create and push a tag matching that exact version, without a `v` prefix (for example, `1.0.1`).
 
-## Development and references
+GitHub Actions will validate the tag, attest the two theme files, and publish them as individual release assets. No dependency installation or build step is needed. If publishing fails before the release exists, rerun the workflow for the same tag. Do not overwrite or reuse an already published version.
 
-Edit `src/` and run `node scripts/build.mjs` to regenerate the distributed stylesheet. The build uses Node.js 18+ with no dependencies. Run `node scripts/build.mjs --check` to validate it. See [AGENTS.md](AGENTS.md) for the architecture and optional tests.
-
-The workspace draws on the [Border 1.13.10 stylesheet by Akifyss](https://github.com/Akifyss/obsidian-border/blob/e78750f39410ba10492544c79a78ae3aa5ddefe5/theme.css) ([MIT license](https://github.com/Akifyss/obsidian-border/blob/e78750f39410ba10492544c79a78ae3aa5ddefe5/LICENSE)). The implementation is independent and uses [Obsidian’s CSS variables](https://docs.obsidian.md/css). No upstream theme is bundled or fetched.
+This follows the [Obsidian theme release guide](https://docs.obsidian.md/themes/github-actions).
