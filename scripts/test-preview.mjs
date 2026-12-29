@@ -9,6 +9,8 @@ const browser = await chromium.launch()
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 800 }, reducedMotion: 'reduce' })
   page.setDefaultTimeout(3000)
+  const full = process.argv.includes('--full')
+  if (full) await page.route('**/theme.css', route => route.fulfill({ path: 'theme-full.css', contentType: 'text/css' }))
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   const first = selector => page.locator(selector).first()
@@ -27,6 +29,8 @@ try {
     await page.evaluate(() => document.body.classList.add('islands-dark-flat', 'islands-light-flat'))
     assert.equal(await css(card, 'borderRadius'), '8px')
     assert((await css(ribbon, 'transitionDuration')).split(', ').every(value => value === '0s'))
+    assert.equal(await css(ribbon, 'width'), '16px')
+    assert.equal(await css(status, 'height'), '16px')
     await page.mouse.move(4, 180)
     await edges(1, 0)
     await page.mouse.move(80, 799)
@@ -97,7 +101,7 @@ try {
     })
     assert.equal(await css('.workspace-drawer','borderRadius'), '0px')
     await page.evaluate(() => document.body.classList.add('is-mobile'))
-    assert.equal(await css('.workspace-drawer','borderRadius'), '17px')
+    assert.equal(await css('.workspace-drawer','borderRadius'), full ? '17px' : '0px')
     assert.equal(await css(card,'borderRadius'), '0px')
     await edges(1, 1)
   }

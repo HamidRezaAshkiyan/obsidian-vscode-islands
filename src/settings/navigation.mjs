@@ -204,7 +204,7 @@ color('island-status-border-color','Border color','border')
 text('island-status-shadow','Bar shadow','none','CSS box-shadow or none.')
 range('status-bar-font-size','Text size',12,10,18)
 colors([['status-bar-text-color','Status text','muted'],['island-status-fill','Bar background','clear']])
-style('body:not(.is-mobile) .app-container:has(> .status-bar) > .status-bar', {
+style('body:not(.is-mobile) .app-container > .status-bar', {
   gap:range('island-status-gap','Item spacing',4,0,20),
   'justify-content':choice('island-status-align','Status alignment',['safe flex-end','safe center','flex-start','space-between'])
 })

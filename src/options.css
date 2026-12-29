@@ -1,16 +1,23 @@
-/* Card overrides are local to the split. Undefined slots fall back to the
-   shared geometry on the card, including after clearing a plugin setting. */
 body.theme-light {
   --island-wallpaper: var(--island-wallpaper-light);
-  --island-editor-shadow: var(--island-editor-shadow-light);
-  --island-left-shadow: var(--island-left-shadow-light);
-  --island-right-shadow: var(--island-right-shadow-light);
 }
 body.theme-dark {
   --island-wallpaper: var(--island-wallpaper-dark);
-  --island-editor-shadow: var(--island-editor-shadow-dark);
-  --island-left-shadow: var(--island-left-shadow-dark);
-  --island-right-shadow: var(--island-right-shadow-dark);
+}
+
+body:not(.is-mobile) .workspace {
+  & .mod-root {
+    --island-panel-bg: var(--island-editor-bg);
+    --island-panel-blur: var(--island-editor-blur);
+  }
+  & .mod-left-split {
+    --island-panel-bg: var(--island-left-bg);
+    --island-panel-blur: var(--island-left-blur);
+  }
+  & .mod-right-split {
+    --island-panel-bg: var(--island-right-bg);
+    --island-panel-blur: var(--island-right-blur);
+  }
 }
 
 @container style(--island-wallpaper) {
@@ -30,53 +37,6 @@ body.theme-dark {
     mix-blend-mode: var(--island-wallpaper-blend, normal);
     opacity: var(--island-wallpaper-opacity, 100%);
     filter: blur(var(--island-wallpaper-blur, 0px)) saturate(var(--island-wallpaper-saturate, 100%)) brightness(var(--island-wallpaper-brightness, 100%));
-  }
-}
-
-body:not(.is-mobile) .workspace {
-  & .mod-root {
-    --island-panel-fill: var(--island-editor-fill);
-    --island-panel-bg: var(--island-editor-bg);
-    --island-panel-edge: var(--island-editor-edge);
-    --island-panel-width: var(--island-editor-width);
-    --island-panel-border-style: var(--island-editor-border-style);
-    --island-panel-radius: var(--island-editor-radius);
-    --island-panel-shadow: var(--island-editor-shadow);
-    --island-panel-padding: var(--island-editor-padding);
-    --island-panel-blur: var(--island-editor-blur);
-  }
-
-  & .mod-left-split {
-    --island-panel-fill: var(--island-left-fill);
-    --island-panel-bg: var(--island-left-bg);
-    --island-panel-edge: var(--island-left-edge);
-    --island-panel-width: var(--island-left-width);
-    --island-panel-border-style: var(--island-left-border-style);
-    --island-panel-radius: var(--island-left-radius);
-    --island-panel-shadow: var(--island-left-shadow);
-    --island-panel-padding: var(--island-left-padding);
-    --island-panel-blur: var(--island-left-blur);
-  }
-
-  & .mod-right-split {
-    --island-panel-fill: var(--island-right-fill);
-    --island-panel-bg: var(--island-right-bg);
-    --island-panel-edge: var(--island-right-edge);
-    --island-panel-width: var(--island-right-width);
-    --island-panel-border-style: var(--island-right-border-style);
-    --island-panel-radius: var(--island-right-radius);
-    --island-panel-shadow: var(--island-right-shadow);
-    --island-panel-padding: var(--island-right-padding);
-    --island-panel-blur: var(--island-right-blur);
-  }
-
-  & .mod-root.mod-horizontal,
-  & .mod-root .workspace-split.mod-horizontal {
-    gap: var(--island-row-gap, 0px);
-  }
-
-  & .workspace-tabs > .workspace-tab-container {
-    padding: var(--island-panel-padding, 0px);
   }
 }
 
@@ -106,11 +66,6 @@ body:not(.is-mobile) .workspace {
   }
 }
 
-body.island-focus-ring:not(.is-mobile) .mod-root .workspace-tabs.mod-active > .workspace-tab-container {
-  outline: var(--island-focus-width, 2px) var(--island-focus-style, solid) var(--island-focus-color, var(--interactive-accent));
-  outline-offset: var(--island-focus-offset, 0px);
-}
-
 body.island-editor-grid .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
   background-image:
     linear-gradient(to right, var(--island-grid-color, var(--background-modifier-border)) 1px, transparent 1px),
@@ -118,7 +73,7 @@ body.island-editor-grid .workspace .mod-root .workspace-leaf-content[data-type="
   background-size: var(--island-grid-size, 24px) var(--island-grid-size, 24px);
 }
 
-body.island-focus-mode .workspace .mod-root .markdown-source-view.mod-cm6:has(.cm-focused) .cm-line:not(.cm-active) {
+body.island-focus-mode .workspace .mod-root .markdown-source-view.mod-cm6 .cm-focused .cm-line:not(.cm-active) {
   opacity: var(--island-focus-dim, 40%);
   transition: opacity var(--island-motion);
 }
@@ -280,24 +235,5 @@ body.island-center-images .markdown-preview-view p > .image-embed:only-child {
     body:not(.island-reduce-motion, .is-mobile) .tooltip {
       animation: island-enter var(--island-tooltip-time) ease-out;
     }
-  }
-}
-
-body.island-reduce-motion:is(.theme-dark, .theme-light) {
-  --island-motion: 0s;
-  --island-hide-motion: 0s;
-  --anim-duration-superfast: 0ms;
-  --anim-duration-fast: 0ms;
-  --anim-duration-moderate: 0ms;
-  --anim-duration-slow: 0ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  body, body.css-settings-manager:is(.theme-dark, .theme-light) {
-    --island-motion: 0s;
-    --island-hide-motion: 0s;
-    --anim-duration-superfast: 0ms;
-    --anim-duration-fast: 0ms;
-    --anim-duration-moderate: 0ms;
-    --anim-duration-slow: 0ms;
   }
 }

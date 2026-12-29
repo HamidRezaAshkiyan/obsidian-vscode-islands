@@ -14,14 +14,15 @@ Edit the sources and regenerate `theme.css` in the same change. The build uses N
 | --- | --- |
 | `src/workspace.css` | Foundation tokens, palette fallbacks, permanent desktop cards, edge reveals |
 | `src/components.css` | Windows caption buttons, floating panels, controls, content radii |
-| `src/options.css` | Per-mode layers, split-level tokens, optional icons, auto-hide, motion |
+| `src/cards.css` | Shared panel bindings, focus outline and reduced motion |
+| `src/options.css` | Full edition layers, optional icons, auto-hide and motion |
 | `src/settings/catalog.mjs` | Shared control definitions, picker samples and scoped rule generator |
 | `src/settings/*.mjs` | Ordered controls and local selector bindings grouped by subject |
 | `scripts/build.mjs` | Validation and assembly of scoped CSS and embedded Style Settings YAML |
 | `preview/index.html` | Interactive mock using the shipped CSS, with no plugin dependency |
 
 ```bash
-node scripts/build.mjs
+node scripts/build.mjs --full
 node scripts/build.mjs --check
 node scripts/build.mjs --check --app-css /path/to/obsidian/app.css
 node scripts/test-preview.mjs
@@ -47,7 +48,7 @@ Use the stable `vscode-modern-islands` namespace. Keep the saved geometry IDs `i
 | `islands-ribbon` | `islands-ribbon-auto` | `islands-ribbon-visible` |
 
 1. Prefer an existing, consumed Obsidian token. Check its unit, selector and any local redeclaration in the installed app. A variable declaration alone does not establish a working control.
-2. Use `island-` for new theme tokens and optional classes. Define shared fallbacks in the CSS. For optional component properties use `style(selector, properties)` to emit a style query that only applies while the value is saved. Check specificity on the actual target.
+2. Use `island-` for new theme tokens and optional classes. Define shared fallbacks in the CSS. For full-edition optional component properties use `style(selector, properties)` to emit a style query that only applies while the value is saved. Check specificity on the actual target.
 3. Keep everyday options open and advanced groups collapsed. Pair Light and Dark colors in one control. Picker defaults are samples. Avoid writing them into the base CSS. Include prerequisites in descriptions.
 4. The builder checks unique IDs, class consumers, scoped targets, missing theme tokens, slider bounds, steps, swatches, option defaults and generated-file drift. The plugin parses the generated YAML. Recheck both the plugin and the app audit when adding controls.
 5. Update [CUSTOMIZATION.md](CUSTOMIZATION.md) when counts, behavior or test coverage change.

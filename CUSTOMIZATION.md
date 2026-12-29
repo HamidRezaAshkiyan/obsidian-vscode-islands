@@ -1,6 +1,8 @@
 # Customization guide and verification report
 
-The theme exposes **1,164 controls in 16 sections** (1,257 total YAML entries including 93 organizational headings). This counts each of the 446 paired Light and Dark color pickers once. There are also 508 sliders, 101 text fields, 88 value dropdowns, 19 optional switches and two auto-hide dropdowns.
+The standard download includes **244 controls in 13 sections**. It keeps everyday settings, workspace controls and direct CSS bindings. For the complete catalog below, follow the [full edition installation instructions](README.md#install). Scoped overrides such as mobile drawer corners require the full edition.
+
+The full edition exposes **1,164 controls in 16 sections** (1,257 total YAML entries including 93 organizational headings). This counts each of the 446 paired Light and Dark color pickers once. There are also 508 sliders, 101 text fields, 88 value dropdowns, 19 optional switches and two auto-hide dropdowns.
 
 ## Where to find a setting
 
@@ -41,7 +43,7 @@ The theme exposes **1,164 controls in 16 sections** (1,257 total YAML entries in
 
 ## Verification
 
-Checks used a disposable Windows vault with Obsidian 1.16.2 and Style Settings 1.0.9. The original theme, the new theme with no plugin and the plugin’s reset state were compared on the same note.
+Historical checks for the original full catalog used a disposable Windows vault with Obsidian 1.16.2 and Style Settings 1.0.9. The original theme, the new theme with no plugin and the plugin’s reset state were compared on the same note.
 
 | Check | Result |
 | --- | --- |

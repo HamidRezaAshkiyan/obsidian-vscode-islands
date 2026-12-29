@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+node scripts/build.mjs --check --full
 
 # Validate the files Obsidian will download, and optionally the release tag.
 python3 - "${1:-}" <<'PY'
