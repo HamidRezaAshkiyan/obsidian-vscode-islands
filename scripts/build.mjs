@@ -11,8 +11,9 @@ import '../src/settings/views.mjs'
 
 const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n')
 const manifest = JSON.parse(read('manifest.json'))
+const core = ['workspace', 'components', 'cards'].map(name => read('src/' + name + '.css').trim()).join('\n\n')
 const css = [
-  ...['workspace', 'components', 'options'].map(name => read('src/' + name + '.css').trim()),
+  core, read('src/options.css').trim(),
   '/* Scoped adjustments. Only saved values enter the cascade. */\n' + rules.join('\n')
 ].join('\n\n')
 const appPath = process.argv.indexOf('--app-css')
@@ -98,17 +99,43 @@ if (app) {
   assert(!missing.length, 'No consumer: ' + missing.join(', '))
 }
 
-// JSON scalars/arrays are valid YAML flow values. Keep one field per line
-// for plugin compatibility and reviewable diffs in the distributed CSS.
-const yaml = settings.map(item => {
-  const fields = Object.entries(item).filter(([,v]) => v !== undefined)
-  return '  - ' + fields.map(([k,v]) => k + ': ' + JSON.stringify(v)).join('\n    ')
-}).join('\n')
-assert(!yaml.includes('*/'))
-const output = css + '\n\n/* @settings\n\nname: ' + manifest.name +
-  '\nid: vscode-modern-islands\nsettings:\n' + yaml + '\n\n*/\n'
+// Keep the default download focused on workspace controls. Include only
+// headings with visible descendants and bindings available in the core CSS.
+const coreUses = uses(core)
+const standard = []
+const headings = []
+for (const item of settings) {
+  const { type, id, level } = item
+  if (type === 'heading') {
+    headings.length = level - 1
+    headings.push(item)
+    continue
+  }
+  const workspace = ['essentials', 'palette', 'cards', 'frame', 'tabs', 'navigation', 'motion']
+    .includes(headings[0].id.slice('islands-'.length))
+  const direct = type === 'class-select' || coreUses.has(id) || id === 'accent'
+  const toggle = type === 'class-toggle' && core.includes('.' + id)
+  if (!direct && !toggle && !(workspace && native.includes(id))) continue
+  for (const heading of headings) if (!standard.includes(heading)) standard.push(heading)
+  standard.push(item)
+}
+
+function render(styles, catalog) {
+  const yaml = catalog.map(item => {
+    const fields = Object.entries(item).filter(([,v]) => v !== undefined)
+    return '  - ' + fields.map(([k,v]) => k + ': ' + JSON.stringify(v)).join('\n    ')
+  }).join('\n')
+  assert(!yaml.includes('*/'))
+  return styles + '\n\n/* @settings\n\nname: ' + manifest.name +
+    '\nid: vscode-modern-islands\nsettings:\n' + yaml + '\n\n*/\n'
+}
+const output = render(core, standard)
+assert(Buffer.byteLength(output) < 100_000, 'Standard theme exceeds size budget')
+assert(!/:has\(|@container\s+style\(|(?:scrollbar-width|text-indent|text-decoration[\w-]*)\s*:/.test(core))
 if (process.argv.includes('--check')) assert(read('theme.css') === output, 'Rebuild theme.css')
 else writeFileSync('theme.css', output)
+if (process.argv.includes('--full')) writeFileSync('theme-full.css', render(css, settings))
+console.log('Standard controls:', standard.filter(item => item.type !== 'heading').length)
 console.table(Object.fromEntries(count))
 console.log(controls, 'controls,', ids.size - controls, 'headings,', native.length,
   app ? 'app-only tokens checked against app.css' : 'app-only tokens (pass --app-css <path> to verify)')

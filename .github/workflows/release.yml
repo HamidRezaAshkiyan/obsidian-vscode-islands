@@ -30,9 +30,10 @@ jobs:
           subject-path: |
             manifest.json
             theme.css
+            theme-full.css
       - name: Publish theme assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" manifest.json theme.css \
+          gh release create "$GITHUB_REF_NAME" manifest.json theme.css theme-full.css \
             --verify-tag --title "VS Code Modern Islands $GITHUB_REF_NAME" --generate-notes

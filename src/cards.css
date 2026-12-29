@@ -1,0 +1,77 @@
+/* Card overrides are local to the split. Undefined slots fall back to the
+   shared geometry on the card, including after clearing a plugin setting. */
+body.theme-light {
+  --island-editor-shadow: var(--island-editor-shadow-light);
+  --island-left-shadow: var(--island-left-shadow-light);
+  --island-right-shadow: var(--island-right-shadow-light);
+}
+body.theme-dark {
+  --island-editor-shadow: var(--island-editor-shadow-dark);
+  --island-left-shadow: var(--island-left-shadow-dark);
+  --island-right-shadow: var(--island-right-shadow-dark);
+}
+
+body:not(.is-mobile) .workspace {
+  & .mod-root {
+    --island-panel-fill: var(--island-editor-fill);
+    --island-panel-edge: var(--island-editor-edge);
+    --island-panel-width: var(--island-editor-width);
+    --island-panel-border-style: var(--island-editor-border-style);
+    --island-panel-radius: var(--island-editor-radius);
+    --island-panel-shadow: var(--island-editor-shadow);
+    --island-panel-padding: var(--island-editor-padding);
+  }
+
+  & .mod-left-split {
+    --island-panel-fill: var(--island-left-fill);
+    --island-panel-edge: var(--island-left-edge);
+    --island-panel-width: var(--island-left-width);
+    --island-panel-border-style: var(--island-left-border-style);
+    --island-panel-radius: var(--island-left-radius);
+    --island-panel-shadow: var(--island-left-shadow);
+    --island-panel-padding: var(--island-left-padding);
+  }
+
+  & .mod-right-split {
+    --island-panel-fill: var(--island-right-fill);
+    --island-panel-edge: var(--island-right-edge);
+    --island-panel-width: var(--island-right-width);
+    --island-panel-border-style: var(--island-right-border-style);
+    --island-panel-radius: var(--island-right-radius);
+    --island-panel-shadow: var(--island-right-shadow);
+    --island-panel-padding: var(--island-right-padding);
+  }
+
+  & .mod-root.mod-horizontal,
+  & .mod-root .workspace-split.mod-horizontal {
+    gap: var(--island-row-gap, 0px);
+  }
+
+  & .workspace-tabs > .workspace-tab-container {
+    padding: var(--island-panel-padding, 0px);
+  }
+}
+
+body.island-focus-ring:not(.is-mobile) .mod-root .workspace-tabs.mod-active > .workspace-tab-container {
+  outline: var(--island-focus-width, 2px) var(--island-focus-style, solid) var(--island-focus-color, var(--interactive-accent));
+  outline-offset: var(--island-focus-offset, 0px);
+}
+
+body.island-reduce-motion:is(.theme-dark, .theme-light) {
+  --island-motion: 0s;
+  --island-hide-motion: 0s;
+  --anim-duration-superfast: 0ms;
+  --anim-duration-fast: 0ms;
+  --anim-duration-moderate: 0ms;
+  --anim-duration-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, body.css-settings-manager:is(.theme-dark, .theme-light) {
+    --island-motion: 0s;
+    --island-hide-motion: 0s;
+    --anim-duration-superfast: 0ms;
+    --anim-duration-fast: 0ms;
+    --anim-duration-moderate: 0ms;
+    --anim-duration-slow: 0ms;
+  }
+}

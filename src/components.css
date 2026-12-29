@@ -2,7 +2,7 @@
    and drag regions. Only the integrated tab row needs a taller control box. */
 body.mod-windows.is-frameless {
   &.is-hidden-frameless:not(.starter, .is-popout-modal, .in-progress)
-    .titlebar:not(:has(+ .modal)) .titlebar-button-container.mod-right {
+    .titlebar .titlebar-button-container.mod-right {
     height: min(44px, calc(var(--header-height) + var(--island-header-gap, 4px)));
     background-color: transparent;
 

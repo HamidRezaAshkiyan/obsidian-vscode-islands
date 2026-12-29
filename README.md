@@ -10,7 +10,11 @@ Each group of tabs sits above a rounded card. The editor and sidebars use Obsidi
 
 ## Install
 
-Copy `manifest.json` and `theme.css` to `<your-vault>/.obsidian/themes/VS Code Modern Islands/`. Select **VS Code Modern Islands** under **Settings → Appearance → Themes**. These two files are the complete theme.
+Copy `manifest.json` and `theme.css` to `<your-vault>/.obsidian/themes/VS Code Modern Islands/`. Select **VS Code Modern Islands** under **Settings → Appearance → Themes**. The standard theme includes 244 Style Settings controls.
+
+**Upgrading from 1.1.0 with advanced customizations?** Use the full edition to retain all 1,164 controls. Download `theme-full.css` from the matching release and install it as `theme.css` beside `manifest.json`. Both editions use the same setting IDs. Back up your Style Settings data before switching. Obsidian’s automatic theme updates and the installer restore the standard edition, so repeat the manual step after updates.
+
+To build both editions from source, run `node scripts/build.mjs --full` with Node.js 18 or newer. The full edition uses CSS style queries for optional overrides. Older engines may ignore those overrides.
 
 The Bash installer can also copy or symlink them from the repository root.
 
@@ -28,7 +32,7 @@ The Bash installer can also copy or symlink them from the repository root.
 
 ## Customize
 
-Install the optional [Style Settings plugin](https://github.com/mgmeyers/obsidian-style-settings) and open **Settings → Style Settings → VS Code Modern Islands**. **Everyday settings** opens first. The other sections are collapsed and searchable. See the [control guide and validation report](CUSTOMIZATION.md) for all 16 categories.
+Install the optional [Style Settings plugin](https://github.com/mgmeyers/obsidian-style-settings) and open **Settings → Style Settings → VS Code Modern Islands**. **Everyday settings** opens first. The other sections are collapsed and searchable. See the [control guide and validation report](CUSTOMIZATION.md) for the full edition’s 16 categories.
 
 | Everyday setting | Default | Try this |
 | --- | --- | --- |
@@ -51,11 +55,15 @@ Stable versions are available under [GitHub Releases](https://github.com/HamidRe
 
 ### Publishing a new version
 
-1. Update `version` in `manifest.json` and the version in the `theme.css` header to the same new `x.y.z` version.
+1. Update `version` in `manifest.json` and the header in `src/workspace.css` to the same new `x.y.z` version. Run `node scripts/build.mjs`.
 2. Run `bash scripts/check-release.sh` to validate the metadata and both installer modes.
 3. Commit and merge the version changes into `main`.
 4. Create and push a tag matching that exact version, without a `v` prefix (for example, `1.0.1`).
 
-GitHub Actions will validate the tag, attest the two theme files, and publish them as individual release assets. No dependency installation or build step is needed. If publishing fails before the release exists, rerun the workflow for the same tag. Do not overwrite or reuse an already published version.
+GitHub Actions will validate the tag, build the full edition, attest the manifest and both stylesheets, and publish them as individual release assets. The build uses only Node.js built-ins. If publishing fails before the release exists, rerun the workflow for the same tag. Do not overwrite or reuse an already published version.
 
 This follows the [Obsidian theme release guide](https://docs.obsidian.md/themes/github-actions).
+
+## License
+
+[MIT](LICENSE) © Hamid Reza Ashkiyan. The card layout and edge reveals were inspired by [Border](https://github.com/Akifyss/obsidian-border).

@@ -63,7 +63,7 @@ body:not(.is-mobile):is(.theme-light, .theme-dark) {
     background-color: var(--island-canvas);
   }
 
-  & .horizontal-main-container:not(:has(~ .status-bar)) {
+  & .horizontal-main-container:last-child {
     padding-bottom: var(--island-gap);
   }
 
@@ -118,12 +118,8 @@ body:not(.is-mobile):is(.theme-light, .theme-dark) {
     border-radius: var(--island-tab-radius, var(--radius-m));
     background-color: var(--island-tab-active, var(--background-primary));
     --island-tab-outline: inset 0 0 0 var(--island-tab-border-width, var(--island-border-width)) var(--island-tab-border, var(--island-border));
-    box-shadow: var(--island-tab-outline);
-
-    @container style(--island-tab-indicator) {
-      box-shadow: var(--island-tab-outline),
-        inset 0 calc(-1 * var(--island-tab-indicator)) var(--island-tab-indicator-color, var(--interactive-accent));
-    }
+    box-shadow: var(--island-tab-outline),
+      inset 0 calc(-1 * var(--island-tab-indicator, 0px)) var(--island-tab-indicator-color, var(--interactive-accent));
   }
 
   & .workspace-tabs > .workspace-tab-container,
@@ -160,16 +156,11 @@ body:not(.is-mobile):is(.theme-light, .theme-dark) {
 
 /* Reserve space only in windows with a status bar. The entire bottom strip
    remains a target, including the empty space before the first status item. */
-body:not(.is-mobile) .app-container:has(> .status-bar) {
-  & > .horizontal-main-container {
-    padding-bottom: var(--island-status-height);
-    transition: padding-bottom var(--island-motion);
-  }
-
+body:not(.is-mobile) .app-container {
   & > .status-bar {
-    position: fixed;
-    bottom: 0;
-    inset-inline-end: 0;
+    position: relative;
+    inset: auto;
+    flex: none;
     width: 100%;
     min-height: 0;
     height: var(--island-status-height);
@@ -188,26 +179,20 @@ body:not(.is-mobile) .app-container:has(> .status-bar) {
 /* Hover is optional. Leave both controls visible on touch-only desktops,
    and let Obsidian own the mobile drawers, tab switcher and safe areas. */
 @media (hover: hover) {
-  body:not(.is-mobile, .islands-status-visible) .app-container:has(> .status-bar:not(:hover, :focus-within)) {
+  body:not(.is-mobile, .islands-status-visible) .app-container > .status-bar:not(:hover, :focus-within) {
     --island-status-height: var(--island-status-edge, 16px);
     --island-motion: var(--island-hide-motion);
-
-    & > .status-bar {
-      opacity: 0;
-      overflow: hidden;
-    }
+    opacity: 0;
+    overflow: hidden;
   }
 
-  /* Change the width at the same scope as Obsidian's frame offsets. The
-     primary ribbon contains the top sidebar toggle in frameless windows. */
+  /* Keep the native width while hovered or keyboard focused. */
   body.show-ribbon:not(.is-mobile, .is-popout-window, .islands-ribbon-visible) {
-    &:has(.workspace > .workspace-ribbon:is(.mod-primary, .mod-left):not(:hover, :focus-within)) {
+    & .workspace > .workspace-ribbon:is(.mod-primary, .mod-left):not(:hover, :focus-within) {
       --ribbon-width: var(--island-ribbon-edge, 16px);
-
-      & .workspace > .workspace-ribbon:is(.mod-primary, .mod-left) {
-        --island-motion: var(--island-hide-motion);
-        opacity: 0;
-      }
+      & ~ .workspace-split { --ribbon-width: var(--island-ribbon-edge, 16px); }
+      --island-motion: var(--island-hide-motion);
+      opacity: 0;
     }
 
     & .workspace > .workspace-ribbon:is(.mod-primary, .mod-left) {
