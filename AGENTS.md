@@ -34,7 +34,7 @@ The optional app audit follows variable references to native or theme properties
 
 - The desktop card layout applies to both palettes without a plugin. Do not reintroduce layout switches or condition the layout on any saved setting. Exclude mobile from desktop geometry and preserve its drawer, safe-area and navigation behavior.
 - Keep the tab row above the card. Clip ordinary tab content only. Preserve stacked scrolling, resize hit areas, the vault profile in normal flow, native sidebar collapse and inline margins for open sidebars. Use vertical split gaps for columns. Tab headers already separate rows.
-- Use Obsidian’s native palette, accent, fonts and Markdown styling by default. Keep the approved shared defaults of 8px radius, 16px gap and 1px border. Local editor and sidebar tokens inherit those defaults until explicitly set.
+- Use Obsidian’s native palette, accent, fonts and Markdown styling by default. Keep the approved shared defaults of 8px radius, 4px gap and 1px border. Local editor and sidebar tokens inherit those defaults until explicitly set.
 - Keep Windows caption rules under `body.mod-windows.is-frameless`. Use the original clickable elements and pointer-transparent masks. Preserve drag regions, frame offsets, red Close hover, 44px integrated targets and separate-frame button widths. Never replace native OS chrome.
 - Restrict edge hiding to hover-capable desktops. The 16px strips must remain reachable by hover and focus. Respect Show ribbon and use `--ribbon-width` for header offsets. Reserve status space only in windows with a bar. Keep reveal and hide timing independent and respect reduced motion.
 
