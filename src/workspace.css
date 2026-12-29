@@ -7,7 +7,7 @@
 body {
   /* Style Settings overrides these three values on body.css-settings-manager. */
   --island-radius: 8px;
-  --island-gap: 16px;
+  --island-gap: 4px;
   --island-border-width: 1px;
 
   --island-border: var(--background-modifier-border);
@@ -42,7 +42,7 @@ body.theme-light {
 }
 
 body.theme-dark {
-  --island-tint: color-mix(in srgb, var(--background-secondary) calc(100% - var(--island-tint-dark, 6%)), var(--interactive-accent));
+  --island-tint: color-mix(in srgb, var(--background-secondary) calc(100% - var(--island-tint-dark, 0%)), var(--interactive-accent));
   --island-shadow: 0 calc(-1 * var(--island-border-width)) var(--island-border);
   --island-shadow-elevated: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
@@ -101,7 +101,7 @@ body:not(.is-mobile):is(.theme-light, .theme-dark) {
     min-width: 0;
     min-height: 0;
     overflow: visible;
-    gap: var(--island-header-gap, 4px);
+    gap: var(--island-header-gap, 2px);
     background-color: transparent;
   }
 

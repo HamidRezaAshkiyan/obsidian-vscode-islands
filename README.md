@@ -1,6 +1,6 @@
 # VS Code Modern Islands for Obsidian
 
-Each group of tabs sits above a rounded card. The editor and sidebars use Obsidian’s primary background. A hint of your accent color separates the cards. Fresh installations inherit your fonts, accent, Markdown styles and syntax colors.
+Each group of tabs sits above a rounded card. The editor and sidebars use Obsidian’s primary background. The dark canvas uses the secondary background. Light mode adds a subtle accent tint. Fresh installations inherit your fonts, accent, Markdown styles and syntax colors.
 
 **Cards are permanent in Light and Dark.** The left ribbon and bottom status bar hide automatically on hover-capable desktops. All three behaviors work without plugins. Upgrading keeps your geometry and auto-hide preferences. Old card switches have no effect.
 
@@ -39,7 +39,7 @@ Install the optional [Style Settings plugin](https://github.com/mgmeyers/obsidia
 | Auto hide bottom status bar | Enabled | Select **Disabled** to keep status items visible |
 | Auto hide left ribbon menu | Enabled | Select **Disabled** to pin the ribbon |
 | Island corner radius | 8px | Increase for rounder cards |
-| Island spacing | 16px | Use 6px for compact columns |
+| Island spacing | 4px | Use 16px for the previous spacing |
 | Island border width | 1px | Set to 0px for borderless cards |
 | Readable line width | 700px | Enable Obsidian’s **Readable line length** first |
 | Accent by color scheme | Follow Obsidian | Choose separate Light and Dark colors |

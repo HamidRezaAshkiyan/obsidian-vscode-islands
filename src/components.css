@@ -3,7 +3,7 @@
 body.mod-windows.is-frameless {
   &.is-hidden-frameless:not(.starter, .is-popout-modal, .in-progress)
     .titlebar .titlebar-button-container.mod-right {
-    height: min(44px, calc(var(--header-height) + var(--island-header-gap, 4px)));
+    height: min(44px, calc(var(--header-height) + 4px));
     background-color: transparent;
 
     & > .titlebar-button:is(.mod-minimize, .mod-maximize, .mod-restore, .mod-close) {
